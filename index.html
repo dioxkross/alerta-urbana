@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alerta Urbana</title>
+<meta name="theme-color" content="#e8590c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alerta Urbana">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner">Con conexión (Listo para enviar)</div>
+<main>
+  <header>
+    <h1>Alerta Urbana</h1>
+    <p>Reporta incidencias en tu colonia aunque no tengas señal.</p>
+  </header>
+
+  <section class="card" aria-label="Nuevo reporte">
+    <label class="l" for="calle">Calle y colonia</label>
+    <input type="text" id="calle" placeholder="Ej. Av. Juárez y Morelos, Centro" autocomplete="street-address">
+
+    <label class="l" for="tipo">Tipo de incidencia</label>
+    <select id="tipo">
+      <option>Bache en vialidad</option>
+      <option>Falla de alumbrado público</option>
+      <option>Fuga de agua</option>
+      <option>Basura acumulada</option>
+      <option>Semáforo descompuesto</option>
+      <option>Inseguridad</option>
+      <option>Otro</option>
+    </select>
+
+    <span class="l" style="display:block;font-weight:700;margin:1rem 0 .35rem">Foto del problema</span>
+    <div class="photo-btns">
+      <button type="button" class="btn alt" id="btnCam">Tomar foto</button>
+      <button type="button" class="btn alt" id="btnFile">Elegir archivo</button>
+    </div>
+    <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="inFile" accept="image/*" hidden>
+    <div id="preview"><img id="prevImg" alt="Vista previa de la foto"><button type="button" id="quitar">Quitar</button></div>
+
+    <button type="button" class="btn main" id="guardar">Guardar reporte</button>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <div class="rep-head">
+    <h2>Mis reportes</h2>
+    <button type="button" class="btn go" id="subir">Subir al Municipio</button>
+  </div>
+  <div id="lista"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
